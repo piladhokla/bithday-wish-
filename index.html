@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A special birthday surprise for Akshita Sharma">
+    <title>Happy Birthday Akshi ❤️</title>
+
+    <!-- ===== FONTS ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ===== ICONS ===== -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- ===== STYLESHEET ===== -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===================================================================
+         LANDING / WELCOME SCREEN
+         - Full-screen overlay that hides the main website
+         - "Open My Surprise" button reveals everything beneath
+         =================================================================== -->
+    <div id="landingOverlay" class="landing-overlay">
+        <!-- Animated particle canvas for hearts and sparkles -->
+        <canvas id="landingCanvas" class="landing-canvas"></canvas>
+
+        <div class="landing-content">
+            <!-- ✏️ EDIT: Main heading text -->
+            <h1 class="landing-title">Happy Birthday My Love ❤️</h1>
+
+            <!-- ✏️ EDIT: Subheading with nickname -->
+            <p class="landing-subtitle">For My Beautiful Akshi ✨</p>
+
+            <!-- ✏️ EDIT: Special quote -->
+            <p class="landing-quote">
+                "Among billions of people, my favorite person is you, Akshi ❤️"
+            </p>
+
+            <!-- Button to reveal the rest of the website -->
+            <button id="surpriseBtn" class="surprise-btn" onclick="openSurprise()">
+                <span class="surprise-btn-text">Open My Surprise</span>
+                <span class="surprise-btn-icon">🎁</span>
+            </button>
+        </div>
+
+        <!-- Decorative glowing orbs -->
+        <div class="landing-orb landing-orb-1"></div>
+        <div class="landing-orb landing-orb-2"></div>
+        <div class="landing-orb landing-orb-3"></div>
+    </div>
+
+
+    <!-- ===================================================================
+         MAIN WEBSITE (hidden until surprise button is clicked)
+         =================================================================== -->
+    <div id="mainWebsite" class="main-website">
+
+        <!-- ===== NAVIGATION ===== -->
+        <nav id="navbar" class="navbar">
+            <a href="#top" class="nav-logo">Akshi ❤️</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <iconify-icon icon="solar:hamburger-menu-linear"></iconify-icon>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#music">Music</a></li>
+                <li><a href="#counter">Our Time</a></li>
+                <li><a href="#timeline">Our Story</a></li>
+                <li><a href="#letter">Love Letter</a></li>
+                <li><a href="#reasons">Reasons</a></li>
+                <li><a href="#birthday">Birthday Wish</a></li>
+            </ul>
+        </nav>
+
+        <!-- ===== SPARKLE CURSOR TRAIL (global) ===== -->
+        <div id="sparkleTrail" class="sparkle-trail"></div>
+
+
+        <!-- =============================================================
+             SECTION 1: PHOTO GALLERY
+             ✏️ EDIT: Replace all `data-src` values with your own photo URLs
+             ✏️ EDIT: Replace all `.polaroid-caption` text with your own
+             ============================================================= -->
+        <section id="gallery" class="section gallery-section">
+            <div class="container">
+                <h2 class="section-title">Our Memories</h2>
+                <p class="section-subtitle">Every picture holds a thousand unspoken words</p>
+
+                <div class="gallery-grid">
+
+                    <!-- 📷 PHOTO 1 — Replace data-src with your image URL -->
+                    <div class="polaroid" style="--rotate:-2.5deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo1.jpeg" alt="Memory 1" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">movie date</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 2 -->
+                    <div class="polaroid" style="--rotate:1.8deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo2.jpeg" alt="Memory 2" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">"Meri favorite Holi, meri favorite person ke saath 🌈✨"</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 3 -->
+                    <div class="polaroid" style="--rotate:-1.2deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo3.jpeg" alt="Memory 3" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My heart chose you 💖</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 4 -->
+                    <div class="polaroid" style="--rotate:2deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo4.jpeg" alt="Memory 4" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">You make ordinary days special 🌹</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 5 -->
+                    <div class="polaroid" style="--rotate:-1.8deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo5.jpeg" alt="Memory 5" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">A masterpiece created by God ✨</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 6 -->
+                    <div class="polaroid" style="--rotate:1.5deg" onclick="openLightbox(this)">
+                        <img data-src=" ./photos/photo6.jpeg" alt="Memory 6" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">"The reason behind my smile 😊"</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 7 -->
+                    <div class="polaroid" style="--rotate:-0.8deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo7.jpeg" alt="Memory 7" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My sunshine on cloudy days ☀️</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 8 -->
+                    <div class="polaroid" style="--rotate:2.2deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo8.jpeg" alt="Memory 8" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My heart chose you 💖</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 9 -->
+                    <div class="polaroid" style="--rotate:-1.5deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo9.jpeg" alt="Memory 9" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My heart melts every time you smile 💕</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 10 -->
+                    <div class="polaroid" style="--rotate:1deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo10.jpeg" alt="Memory 10" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My favorite notification ❤️</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 11 -->
+                    <div class="polaroid" style="--rotate:-2deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo11.jpeg" alt="Memory 11" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">Forever grateful for you 💞</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 12 -->
+                    <div class="polaroid" style="--rotate:1.3deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo12.jpeg" alt="Memory 12" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">How can someone be this adorable? 🥺💖</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 13 -->
+                    <div class="polaroid" style="--rotate:-1.7deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo13.jpeg" alt="Memory 13" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">You are my today, tomorrow and forever 💕</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 14 -->
+                    <div class="polaroid" style="--rotate:0.9deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo14.jpeg" alt="Memory 14" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">Every moment with you becomes a beautiful memory ❤️</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 15 -->
+                    <div class="polaroid" style="--rotate:-2.3deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo15.jpeg" alt="Memory 15" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">"The prettiest smile in my world ✨"</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 16 -->
+                    <div class="polaroid" style="--rotate:1.6deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo16.jpeg" alt="Memory 16" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">Forever grateful for you 💖</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 17 -->
+                    <div class="polaroid" style="--rotate:-1.1deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo17.jpeg" alt="Memory 17" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My heart found its favorite person ❤️</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 18 -->
+                    <div class="polaroid" style="--rotate:2.5deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo18.jpeg" alt="Memory 18" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">Every day feels better with you in it 💕</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 19 -->
+                    <div class="polaroid" style="--rotate:-0.6deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo19.jpeg" alt="Memory 19" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">A memory I never want to forget 💕</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 20 -->
+                    <div class="polaroid" style="--rotate:1.9deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo20.jpeg" alt="Memory 20" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">My favorite chapter of life ❤️</div>
+                    </div>
+
+                    <!-- 📷 PHOTO 21 — Add more by copying this block -->
+                    <div class="polaroid" style="--rotate:-1.4deg" onclick="openLightbox(this)">
+                        <img data-src="./photos/photo21.jpeg" alt="Memory 21" class="lazy-img" loading="lazy">
+                        <div class="polaroid-caption">Every day feels better with you in it 💕</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Floating hearts decoration -->
+            <div class="gallery-hearts" id="galleryHearts"></div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+            <button class="lightbox-close" aria-label="Close">&times;</button>
+            <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1, event)">
+                <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+            </button>
+            <img id="lightboxImg" src="" alt="Full view">
+            <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1, event)">
+                <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+            </button>
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+            <div id="lightboxCounter" class="lightbox-counter"></div>
+        </div>
+
+
+        <!-- =============================================================
+             SECTION 2: MUSIC PLAYER
+             🎵 EDIT: Replace the MP3 file path inside the <source> tag
+             🎵 EDIT: Update song title and artist text
+             ============================================================= -->
+        <section id="music" class="section music-section">
+            <div class="music-bg-waves">
+                <div class="music-wave"></div>
+                <div class="music-wave"></div>
+            </div>
+            <div class="container">
+                <h2 class="section-title section-title-light">Our Song</h2>
+                <p class="section-subtitle section-subtitle-light">Close your eyes and feel the melody of us</p>
+
+                <div class="music-player-card">
+                    <!-- Spinning disc -->
+                    <div class="music-disc" id="musicDisc">
+                        <div class="music-disc-inner">
+                            <iconify-icon icon="solar:music-note-2-bold"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <!-- 🎵 EDIT: Song title and artist -->
+                    <div class="music-info">
+                        <div class="music-song-title" id="songTitle">✏️ Replace with Song Title</div>
+                        <div class="music-artist" id="songArtist">✏️ Replace with Artist Name</div>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="music-progress-wrap">
+                        <span id="currentTime" class="music-time">0:00</span>
+                        <div class="music-progress-bar" id="progressBar">
+                            <div class="music-progress-fill" id="progressFill"></div>
+                        </div>
+                        <span id="totalTime" class="music-time">0:00</span>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="music-controls">
+                        <button class="music-btn-sm" onclick="restartSong()" aria-label="Restart">
+                            <iconify-icon icon="solar:restart-bold"></iconify-icon>
+                        </button>
+                        <button class="music-btn-main" id="playBtn" onclick="toggleMusic()" aria-label="Play/Pause">
+                            <iconify-icon icon="solar:play-bold" id="playIcon"></iconify-icon>
+                        </button>
+                        <button class="music-btn-sm" onclick="toggleMute()" id="muteBtn" aria-label="Mute">
+                            <iconify-icon icon="solar:volume-loud-linear" id="muteIcon"></iconify-icon>
+                        </button>
+                    </div>
+
+                    <!-- Volume -->
+                    <div class="music-volume-wrap">
+                        <iconify-icon icon="solar:volume-loud-linear" style="font-size:1rem;opacity:0.5"></iconify-icon>
+                        <input type="range" min="0" max="100" value="70" class="music-volume-slider" id="volumeSlider" oninput="setVolume(this.value)">
+                    </div>
+
+                    <!--
+                        🎵🎵🎵 HOW TO REPLACE THE MUSIC 🎵🎵🎵
+                        =================================================
+                        1. Place your MP3 file in the same folder as index.html
+                           Example: my-song.mp3
+                        2. Change the src below to: src="my-song.mp3"
+                        3. Update the song title and artist above
+                        =================================================
+                    -->
+                    <audio id="bgAudio" preload="auto">
+                        <!-- 🎵 REPLACE THIS src WITH YOUR OWN MP3 FILE -->
+                        <source src="your-song.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =============================================================
+             SECTION 3: RELATIONSHIP COUNTER
+             📅 EDIT: Change the date in script.js (search for TOGETHER_DATE)
+             Current: October 5, 2025 at 1:20 AM
+             ============================================================= -->
+        <section id="counter" class="section counter-section">
+            <div class="container">
+                <h2 class="section-title">Our Time Together</h2>
+                <p class="section-subtitle">Every second with you is a precious gift</p>
+
+                <div class="counter-heart">
+                    <iconify-icon icon="solar:heart-bold"></iconify-icon>
+                </div>
+
+                <div class="counter-grid">
+                    <div class="counter-box">
+                        <div class="counter-number" id="cYears">0</div>
+                        <div class="counter-label">Years</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="cMonths">0</div>
+                        <div class="counter-label">Months</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="cDays">0</div>
+                        <div class="counter-label">Days</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="cHours">00</div>
+                        <div class="counter-label">Hours</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="cMinutes">00</div>
+                        <div class="counter-label">Minutes</div>
+                    </div>
+                    <div class="counter-box">
+                        <div class="counter-number" id="cSeconds">00</div>
+                        <div class="counter-label">Seconds</div>
+                    </div>
+                </div>
+
+                <!-- ✏️ EDIT: Counter bottom quote -->
+                <p class="counter-quote">"Time stops when I'm with you, yet every moment feels like forever."</p>
+            </div>
+        </section>
+
+
+        <!-- =============================================================
+             SECTION 4: OUR STORY TIMELINE
+             ✏️ EDIT: Replace ALL date, title, description, and emoji below
+             ✏️ EDIT: Add or remove timeline items by copying/deleting blocks
+             ============================================================= -->
+        <section id="timeline" class="section timeline-section">
+            <div class="container">
+                <h2 class="section-title">Our Love Story</h2>
+                <p class="section-subtitle">Every chapter with you is my favorite</p>
+
+                <div class="timeline">
+
+                    <!-- 📝 TIMELINE EVENT 1 — Edit everything below -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-date">23 aug 2025</div>
+                            <div class="timeline-title">freshers party in JIIT </div>
+                            <div class="timeline-desc">maine aapko pehli baar vaha dekha tha or dekhte hi baaki or sabhi aapke dosto se jealosy hone lagi thi kyunki aap mujhe dikhte hi pasnd aa gaye thy but himmat nhi ho payi ki aapko bolu or mai drunk bhi tha so mai shaant hi raha but uss din maine soch liya tha ki ab to ghrki bahu ye hi banegi !!</div>
+                        </div>
+                    </div>
+
+                    <!-- 📝 TIMELINE EVENT 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-date">1st sem </div>
+                            <div class="timeline-title">college regular days </div>
+                            <div class="timeline-desc">ye vo days thy jab ham sathme time spend kiya karte thy kyunki akshi ki bus late jati thi or mai to akshi premi to ham dono ne iss tarh kaafi time spend kiya saathme kayii baar dono saathme auto me gaye and akshi ne mujhe samjha fir dheere dheere hamari bonding achi hone lagi daily milne lage and then ....</div>
+                        </div>
+                    </div>
+
+                    <!-- 📝 TIMELINE EVENT 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">✏️</div>
+                        <div class="timeline-card">
+                            <div class="timeline-date">4 oct 2025</div>
+                            <div class="timeline-title">ethenic day</div>
+                            <div class="timeline-desc">in this day,5 October 2025, 1:20 AM — woh moment jo mere liye hamesha special rahega. Us din sirf ek answer nahi mila tha, balki meri zindagi ki sabse badi khushi mili thi kyunki mujhe samjh aa chuka tha ki matter badh gaya hai like to love hehe and ethenic pe misunderstandings bhi ho gyii thi kuch to maine kuch plan kiya tha vo sab kharab ho gaya tha and then ussi raat 5 oct to 1:20 pe maine apne dil ki baat dubara keh di or aapne mujhe samjha and now we are in relationship</div>
+                        </div>
+                    </div>
+
+                    <!-- 📝 TIMELINE EVENT 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">✏️</div>
+                        <div class="timeline-card">
+                            <div class="timeline-date">Falling in Love</div>
+                            <div class="timeline-title">everyday</div>
+                            <div class="timeline-desc">saathme rehne se dates pe jane se or saathme classes lene se or saathme mph me sabke jane ke baad baithne se mai tume janta gaya or jyda samjhta gaya or utna hi jyda pyaar badhne laga and fir aapke bina man nhi lagta tha clg me so i realise ab aap mere liye meri life ka part ban chuki ho and i was sooo happy 😚❤️</div>
+                        </div>
+                    </div>
+
+                    <!-- 📝 TIMELINE EVENT 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">✏️</div>
+                        <div class="timeline-card">
+                            <div class="timeline-date">3 june 2026 </div>
+                            <div class="timeline-title">✨ Today</div>
+                            <div class="timeline-desc">aaj aapke birthday pe mai aapko batana chahta hu Aaj bhi meri favorite feeling tum ho, meri favorite memory tum ho, aur meri favorite future bhi tum hi ho i love youu soo mmuch my love ever foreever </div>
+                        </div>
+                    </div>
+
+                    <!-- 📝 TIMELINE EVENT 6 — Add more events by copying this block -->
+                    
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =============================================================
+             SECTION 5: LOVE LETTER
+             ✏️ EDIT: Replace the text inside the LOVE_LETTER_TEXT variable
+                    in script.js (search for LOVE_LETTER_TEXT)
+             The typewriter animation will read from that variable.
+             ============================================================= -->
+        <section id="letter" class="section letter-section">
+            <div class="letter-bg-pattern"></div>
+            <div class="container">
+                <h2 class="section-title">A Letter For You</h2>
+                <p class="section-subtitle">Words from the deepest corner of my heart</p>
+
+                <div class="letter-card">
+                    <div class="letter-icon">
+                        <iconify-icon icon="solar:letter-bold-duotone"></iconify-icon>
+                    </div>
+
+                    <!-- ✏️ EDIT: Salutation -->
+                    <div class="letter-salutation">happy bithday my love,
+
+                        babu tu meri zindagi ki sabse khoobsurat cheez h.
+                         Tere saath bitaya har pal mere liye special hai.
+                          Teri baatein, teri aadatein
+                           aur tera saath meri har din ki khushi ban chuka hai. 
+                           Bas itna jaanta hoon ki Tere bina meri duniya utni khoobsurat nahi hoti. ❤️
+                           Mujhe nahi pata future mein kya hoga,
+                            lekin itna zaroor pata hai ki meri sabse pyari yaadon mein tum hamesha rahogi.
+                             Tere saath meri sabse badi khushi hai, aur teri muskaan meri sabse pasandida cheez.
+
+
+
+
+                             
+                             
+                             
+                             Thank you for being my life partner my love  ❤️                              .
+                             I LOVE YOU SOO MUCH ❤️
+
+
+                    </div>
+
+
+                    <!-- ✏️ EDIT: Signature -->
+                    <div class="letter-signature" id="letterSignature">
+                        Forever & Always Yours ❤️
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =============================================================
+             SECTION 6: REASONS I LOVE YOU
+             ✏️ EDIT: Replace emoji, title, and description in each card
+             ✏️ EDIT: Add more cards by copying a .reason-card block
+             ============================================================= -->
+        <section id="reasons" class="section reasons-section">
+            <div class="container">
+                <h2 class="section-title">Why I Love You</h2>
+                <p class="section-subtitle">A few of the infinite reasons my heart chose yours</p>
+
+                <div class="reasons-grid">
+
+                    <!-- 💗 REASON 1 — Edit everything -->
+                    <div class="reason-card">
+                        <div class="reason-icon">🫂</div>
+                        <div class="reason-title">Your Presence</div>
+                        <div class="reason-desc"> You don't have to do anything special. Just knowing that you're there makes everything feel a little easier and a lot better.</div>
+                    </div>
+
+                    <!-- 💗 REASON 2 -->
+                    <div class="reason-card">
+                        <div class="reason-icon">🤗</div>
+                        <div class="reason-title">the way you careing me</div>
+                        <div class="reason-desc">You notice the little things about me that most people miss, and that makes me feel truly valued</div>
+                    </div>
+
+                    <!-- 💗 REASON 3 -->
+                    <div class="reason-card">
+                        <div class="reason-icon">🏠</div>
+                        <div class="reason-title"> You Feel Like Home</div>
+                        <div class="reason-desc">No matter how stressful life gets, talking to you always gives me comfort and peace</div>
+                    </div>
+
+                    <!-- 💗 REASON 4 -->
+                    <div class="reason-card">
+                        <div class="reason-icon">❤️ </div>
+                        <div class="reason-title">Your Heart</div>
+                        <div class="reason-desc">Your kindness, your softness, and the way you care for people make you beautiful in a way words can't explain.</div>
+                    </div>
+
+                    <!-- 💗 REASON 5 -->
+                    <div class="reason-card">
+                        <div class="reason-icon">😚</div>
+                        <div class="reason-title">You Understand Me</div>
+                        <div class="reason-desc">Even when I can't find the right words, somehow you understand what I'm trying to say</div>
+                    </div>
+
+                    <!-- 💗 REASON 6 — Add more by copying this block -->
+                    <div class="reason-card">
+                        <div class="reason-icon">🌛</div>
+                        <div class="reason-title">You Make Me Better</div>
+                        <div class="reason-desc">Being with you inspires me to become a better person every single day</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =============================================================
+             SECTION 7: BIRTHDAY SURPRISE
+             ✏️ EDIT: Replace the birthday messages below
+             ============================================================= -->
+        <section id="birthday" class="section birthday-section">
+            <div class="birthday-glow-orb"></div>
+            <div id="balloonContainer" class="balloon-container"></div>
+            <div id="confettiContainer" class="confetti-container"></div>
+
+            <div class="birthday-content">
+                <!-- ✏️ EDIT: Main birthday message -->
+                <h2 class="birthday-main-text">
+                    Happy Birthday<br>to the Love of My Life
+                </h2>
+
+                <!-- ✏️ EDIT: Birthday sub-message -->
+                <p class="birthday-sub-text">
+                    Happy Birthday, Akshi babu ❤️
+
+Main bas itna chahta hoon ki tum hamesha khush raho, haste raho aur apne saare dreams achieve karo. Thank you meri life ka itna khoobsurat hissa banne ke liye. Tumhari wajah se meri duniya aur bhi pyari lagti hai.
+
+Aaj ka din tumhara hai, isliye bas enjoy karo aur yaad rakhna ki tum bahut special ho.
+
+Happy Birthday once again my love. ❤️🎂✨
+
+                </p>
+
+                <div class="birthday-cake">🎂</div>
+            </div>
+        </section>
+
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="footer-heart">
+                <iconify-icon icon="solar:heart-bold"></iconify-icon>
+            </div>
+            <div class="footer-text">Forever Yours ❤️</div>
+            <div class="footer-sub">Made with all my love, just for you</div>
+        </footer>
+
+    </div><!-- end #mainWebsite -->
+
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="script.js"></script>
+
+</body>
+</html>
